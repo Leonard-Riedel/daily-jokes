@@ -10,16 +10,6 @@ class Status(StrEnum):
     DECLINED = "declined"
     REVIEW = "review"
 
-class JokeNotFoundError(Exception):
-    pass
-
-class RecipientNotFoundError(Exception):
-    pass
-
-class RecipientExistsError(Exception):
-    pass
-
-
 @contextmanager
 def get_connection():
     """Opens a short-lived connection; commits on success, rolls back on error."""
