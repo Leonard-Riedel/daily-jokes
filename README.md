@@ -4,9 +4,9 @@ An LLM agent that generates German low puns ("Kalauer") and learns from feedback
 earlier jokes.
 
 This is a stripped-down version of a private project that runs in production and emails
-one joke to a group of friends every day. This repo contains only the core
-piece: the agent that writes the jokes. It is meant as a showcase and is not
-production-ready as is: there are no tests, no logging and no retries for failed runs.
+one joke to a group of friends every day.
+This repo contains only the core piece: the agent that writes the jokes.
+It is meant as a showcase and is not production-ready as is: there are only basic tests for the database layer, no logging and no retries for failed runs.
 
 ## How it works
 
@@ -35,14 +35,17 @@ the model in the right language and register. Code, identifiers and docs are in 
 ## Project structure
 
 ```
-src/daily_jokes/
-├── __init__.py         # CLI entry point
-├── agent.py            # tool definitions + agent loop
-├── db.py               # database
-├── clients.py          # Anthropic client
-├── config.py           # paths, variable LLM settings
-├── system_prompt.md    # style guide, hard limits, task (German)
-└── seed_jokes.json     # positive examples used to seed the DB
+.
+├── src/daily_jokes/
+│   ├── __init__.py         # CLI entry point
+│   ├── agent.py            # tool definitions + agent loop
+│   ├── db.py               # database
+│   ├── clients.py          # Anthropic client
+│   ├── config.py           # paths, variable LLM settings
+│   ├── system_prompt.md    # style guide, hard limits, task (German)
+│   └── seed_jokes.json     # positive examples used to seed the DB
+└── tests/
+    └── test_db.py          # tests for the database layer
 ```
 
 ## Getting started
@@ -58,11 +61,18 @@ Output: `Generated 3 of 3 jokes.`
 
 Set `DB_PATH` to use a different database file.
 
+### Running tests
+
+```bash
+uv run pytest
+```
+
 ## Tech stack
 
 - Python 3.14, uv
 - Anthropic Python SDK (`beta.messages.tool_runner`, `@beta_tool`)
 - SQLite
+- pytest
 
 ## License
 
