@@ -16,9 +16,6 @@ def test_count_jokes():
     assert db.count_jokes(status=db.Status.REVIEW) == 1
 
 def test_read_jokes():
-    new_joke = "funny_joke"
+    new_joke = "funny joke"
     new_joke_id = db.insert_joke(new_joke)
     assert db.read_jokes(status=db.Status.REVIEW) == [{"id": new_joke_id, "text": new_joke}]
-
-  
-
