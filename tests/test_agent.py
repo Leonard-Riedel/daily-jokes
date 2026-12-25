@@ -14,3 +14,19 @@ def test_generate_jokes(monkeypatch, count, result_value, expected):
     monkeypatch.setattr(agent, "generate_joke", mock_generate_joke_result)
 
     assert agent.generate_jokes(count=count) == expected
+
+@pytest.mark.parametrize("stop_reason,write_joke,expected", [("end_turn", True, True), ("end_turn", False, False), ("another_reason", True, False), ("another_reason", False, False)])
+def test_generate_joke(monkeypatch, stop_reason, write_joke, expected):
+    mock_anthropic_client = MagicMock()
+    mock_tool_runner = mock_anthropic_client.beta.messages.tool_runner.return_value
+
+    def mock_until_done():
+        if write_joke == True:
+            agent.write_joke(joke="A very funny joke")
+        return MagicMock(stop_reason=stop_reason)
+
+    mock_tool_runner.until_done.side_effect = mock_until_done    
+   
+    monkeypatch.setattr(agent, "get_anthropic_client", lambda: mock_anthropic_client)
+
+    assert agent.generate_joke() == expected
