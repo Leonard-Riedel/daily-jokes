@@ -5,8 +5,8 @@ earlier jokes.
 
 This is a stripped-down version of a private project that runs in production and emails
 one joke to a group of friends every day.
-This repo contains only the core piece: the agent that writes the jokes.
-It is meant as a showcase and is not production-ready as is: there are only basic tests for the database layer, no logging and no retries for failed runs.
+This repo contains only the core piece: the agent that writes the jokes and some basic test.
+It is meant as a showcase and is not production-ready as is.
 
 ## How it works
 
@@ -46,6 +46,7 @@ the model in the right language and register. Code, identifiers and docs are in 
 │   └── seed_jokes.json     # positive examples used to seed the DB
 └── tests/
     └── test_db.py          # tests for the database layer
+    └── test_agent.py       # tests for the agent
 ```
 
 ## Getting started
